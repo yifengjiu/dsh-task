@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-task
+      name: '@local/dsh-task'
