@@ -94,6 +94,19 @@ export function apply(ctx) {
   /** 已回写过标题的会话，避免每次轮询都写状态文件。 */
   const titleRepairs = new Set();
   let recentCache = { at: 0, rows: [] };
+  /** 插件被卸载或热重载后，旧上下文里的定时器和派发都必须停下。 */
+  let disposed = false;
+  ctx.effect(() => () => { disposed = true; }, "dsh-task.lifecycle");
+
+  // 进程生命周期造成的旧错误（热重载、卸载）不是用户能处理的问题，启动时清掉。
+  updateState((state) => {
+    for (const task of state.tasks) {
+      if (/inactive context|派发器不可用/.test(task.steward.lastError || "")) {
+        task.steward.lastError = "";
+        task.steward.lastStopReason = "";
+      }
+    }
+  }).catch(() => {});
 
   // 可选服务一律走 ctx.get()：ctx[key] 只对 inject 里的服务成立，未注入的服务读不到。
   function optionalService(key) {
@@ -315,6 +328,8 @@ export function apply(ctx) {
   }
 
   async function runSteward(taskId, { force = false } = {}) {
+    // 热重载后旧定时器仍可能触发，此时访问任何服务都会抛 inactive context。
+    if (disposed) return { ok: false, error: "插件已重新加载，跳过本轮" };
     if (inFlight.has(taskId)) return { ok: false, error: "管家正在归档" };
     const task = findTask(taskId);
     if (!task) return { ok: false, error: "任务不存在" };
@@ -334,7 +349,14 @@ export function apply(ctx) {
         { type: "text", text: STEWARD_RULES },
         { type: "text", text: buildStewardPrompt({ task, docsPath: docsDir(task.projectPath), records: batch }) },
       ];
-      const activation = await ctx.subagents.startActivation({
+      let subagents;
+      try {
+        subagents = ctx.subagents;
+      } catch (error) {
+        // 上下文已失活：不写 lastError，避免把内部状态显示成用户可见的归档失败。
+        return { ok: false, error: `派发器不可用：${error}` };
+      }
+      const activation = await subagents.startActivation({
         provider: "spawn",
         label: "dsh-task-steward",
         prompt,
@@ -372,6 +394,7 @@ export function apply(ctx) {
 
   // 定期扫一遍：证据攒够一批，或最后一条已放置超过空闲窗口，就派发。
   const sweep = setInterval(() => {
+    if (disposed) return;
     const tasks = listTasks();
     for (const task of tasks) {
       if (inFlight.has(task.id) || !task.steward.queue.length) continue;
@@ -383,6 +406,7 @@ export function apply(ctx) {
     }
   }, SWEEP_MS);
   sweep.unref?.();
+  ctx.effect(() => () => clearInterval(sweep), "dsh-task.sweep");
 
   // ---------- 事件采集 ----------
 
