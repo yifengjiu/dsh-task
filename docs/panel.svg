@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="880" viewBox="0 0 1180 880" role="img"
+     aria-label="任务面板示意：详情页包含会话、挂载、文档与管家四块">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #17212c; }
+      .muted { fill: #5d6b7a; }
+      .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; fill: #35505f; }
+      .card { fill: #ffffff; stroke: #e2e8ee; stroke-width: 1.2; }
+      .line { stroke: #e8edf2; stroke-width: 1; }
+      .btn { fill: #ffffff; stroke: #d7e0e8; stroke-width: 1.2; }
+      .btn-primary { fill: #1f6f68; }
+      .badge { fill: #ffffff; stroke: #d7e0e8; stroke-width: 1; }
+      .badge-accent { fill: #eef6f4; stroke: #9fc8c2; stroke-width: 1; }
+      .title { font-size: 19px; font-weight: 600; }
+      .h2 { font-size: 12.5px; font-weight: 600; fill: #5d6b7a; letter-spacing: .02em; }
+      .body { font-size: 13px; }
+      .small { font-size: 11.5px; }
+    </style>
+  </defs>
+
+  <rect width="1180" height="880" fill="#f7f9fa"/>
+
+  <!-- 侧栏 -->
+  <rect x="0" y="0" width="72" height="880" fill="#f1f4f6"/>
+  <rect x="20" y="26" width="32" height="32" rx="8" fill="#e4e9ee"/>
+  <rect x="20" y="86" width="32" height="32" rx="8" fill="#e4e9ee"/>
+  <rect x="16" y="136" width="40" height="36" rx="9" fill="#ffffff" stroke="#cfd9e1"/>
+  <path d="M28 150h16M28 157h16M28 164h10" stroke="#2f6f6a" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="20" y="196" width="32" height="32" rx="8" fill="#e4e9ee"/>
+  <rect x="20" y="820" width="32" height="32" rx="8" fill="#e4e9ee"/>
+
+  <!-- 面板容器 -->
+  <rect class="card" x="96" y="24" width="1050" height="832" rx="10"/>
+
+  <!-- 头部 -->
+  <text class="t title" x="128" y="72">任务</text>
+  <rect class="btn-primary" x="960" y="48" width="156" height="34" rx="7"/>
+  <text class="t small" x="1042" y="70" text-anchor="middle" fill="#ffffff">新建任务</text>
+  <line class="line" x1="128" y1="96" x2="1114" y2="96"/>
+
+  <!-- 任务头 -->
+  <rect class="btn" x="128" y="120" width="40" height="30" rx="6"/>
+  <text class="t body" x="148" y="140" text-anchor="middle">←</text>
+  <text class="t" x="184" y="142" font-size="17" font-weight="600">分屏对话浏览器探索</text>
+  <rect class="btn-primary" x="812" y="118" width="196" height="34" rx="7"/>
+  <text class="t small" x="910" y="140" text-anchor="middle" fill="#ffffff">在任务下开会话</text>
+  <rect class="badge-accent" x="1024" y="122" width="80" height="26" rx="13"/>
+  <text class="t small" x="1064" y="139" text-anchor="middle" fill="#2f6f6a">进行中</text>
+
+  <!-- 操作行 -->
+  <rect class="btn" x="128" y="170" width="104" height="30" rx="6"/>
+  <text class="t small" x="180" y="190" text-anchor="middle">标记待确认</text>
+  <rect class="btn" x="240" y="170" width="62" height="30" rx="6"/>
+  <text class="t small" x="271" y="190" text-anchor="middle">归档</text>
+  <rect class="btn" x="310" y="170" width="86" height="30" rx="6"/>
+  <text class="t small" x="353" y="190" text-anchor="middle">打开目录</text>
+
+  <!-- 会话 -->
+  <text class="t h2" x="128" y="238">会话</text>
+  <rect class="card" x="128" y="252" width="986" height="56" rx="8"/>
+  <text class="t body" x="146" y="286">bridge 校验重写</text>
+  <rect class="badge-accent" x="300" y="268" width="58" height="22" rx="11"/>
+  <text class="t small" x="329" y="283" text-anchor="middle" fill="#2f6f6a">运行中</text>
+  <text class="t small muted" x="980" y="286">12 分钟前</text>
+  <rect class="btn" x="1046" y="266" width="54" height="28" rx="6"/>
+  <text class="t small" x="1073" y="285" text-anchor="middle">打开</text>
+
+  <rect class="card" x="128" y="318" width="986" height="56" rx="8"/>
+  <text class="t body" x="146" y="352">长期空间知识同步</text>
+  <text class="t small muted" x="1012" y="352">昨天</text>
+  <rect class="btn" x="1046" y="332" width="54" height="28" rx="6"/>
+  <text class="t small" x="1073" y="351" text-anchor="middle">打开</text>
+
+  <!-- 挂载 -->
+  <rect class="btn" x="128" y="388" width="906" height="34" rx="7"/>
+  <text class="t small muted" x="144" y="410">挂载已有会话</text>
+  <text class="t small muted" x="1006" y="410">▾</text>
+  <rect class="btn" x="1042" y="388" width="72" height="34" rx="7"/>
+  <text class="t small" x="1078" y="410" text-anchor="middle">挂载</text>
+
+  <!-- 文档 -->
+  <text class="t h2" x="128" y="464">文档</text>
+  <rect class="card" x="128" y="478" width="986" height="228" rx="8"/>
+  <text class="t mono body" x="148" y="508">spec.md</text>
+  <text class="t small muted" x="1050" y="508" text-anchor="end">12 行</text>
+  <text class="t mono body" x="148" y="538">decisions.md</text>
+  <text class="t small muted" x="1050" y="538" text-anchor="end">26 行</text>
+  <text class="t mono body" x="148" y="568">impact.md</text>
+  <text class="t small muted" x="1050" y="568" text-anchor="end">9 行</text>
+  <text class="t mono body" x="148" y="598">progress.md</text>
+  <text class="t small muted" x="1050" y="598" text-anchor="end">16 行</text>
+  <text class="t mono body" x="148" y="628">review.md</text>
+  <text class="t small muted" x="1050" y="628" text-anchor="end">13 行</text>
+  <text class="t mono body" x="148" y="658">overview.md</text>
+  <text class="t small muted" x="1050" y="658" text-anchor="end">20 行</text>
+  <text class="t small muted" x="148" y="686">点文件名可只读预览；文档由管家维护，业务会话从不写入</text>
+
+  <!-- 管家 -->
+  <text class="t h2" x="128" y="742">管家</text>
+  <rect class="card" x="128" y="756" width="986" height="84" rx="8"/>
+  <text class="t body" x="148" y="786">上次归档：2 分钟前</text>
+  <rect class="badge" x="900" y="768" width="86" height="24" rx="12"/>
+  <text class="t small muted" x="943" y="785" text-anchor="middle">待归档 0 轮</text>
+  <rect class="btn" x="998" y="766" width="100" height="28" rx="6"/>
+  <text class="t small" x="1048" y="785" text-anchor="middle">立即归档</text>
+  <text class="t small muted" x="148" y="812">管家会话</text>
+  <rect class="btn" x="902" y="798" width="132" height="26" rx="6"/>
+  <text class="t small" x="968" y="816" text-anchor="middle">打开管家会话</text>
+</svg>

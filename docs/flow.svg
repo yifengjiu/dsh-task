@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="430" viewBox="0 0 1180 430" role="img"
+     aria-label="归档流程：一轮对话结束后收口证据、入队、达到阈值派发管家、管家合并进文档">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7a8896"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f6f6a"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #17212c; }
+      .muted { fill: #5d6b7a; }
+      .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; fill: #35505f; }
+      .step { fill: #ffffff; stroke: #d7e0e8; stroke-width: 1.5; }
+      .step-active { fill: #ffffff; stroke: #2f6f6a; stroke-width: 1.8; }
+      .title { font-size: 15px; font-weight: 600; }
+      .label { font-size: 12.5px; }
+      .small { font-size: 11.5px; }
+      .flow { fill: none; stroke: #7a8896; stroke-width: 1.6; marker-end: url(#a); }
+      .flow-accent { fill: none; stroke: #2f6f6a; stroke-width: 1.8; marker-end: url(#b); }
+      .note { fill: #f4f7f9; stroke: #d7e0e8; stroke-width: 1.2; }
+    </style>
+  </defs>
+
+  <rect width="1180" height="430" fill="#fbfcfd"/>
+  <text class="t title" x="40" y="44">一轮对话之后发生了什么</text>
+  <text class="t label muted" x="40" y="68">证据只在已绑定会话上累积；未绑定会话的事件直接丢弃。</text>
+
+  <!-- 步骤条 -->
+  <rect class="step" x="40" y="100" width="180" height="96" rx="10"/>
+  <text class="t label" x="56" y="126">turn/end</text>
+  <text class="t small muted" x="56" y="148">用户输入</text>
+  <text class="t small muted" x="56" y="166">工具名</text>
+  <text class="t small muted" x="56" y="184">最终回复</text>
+
+  <rect class="step" x="246" y="100" width="180" height="96" rx="10"/>
+  <text class="t label" x="262" y="126">收口为一条证据</text>
+  <text class="t small muted" x="262" y="148">全空则丢弃</text>
+  <text class="t small muted" x="262" y="166">输入 ≤1200 字</text>
+  <text class="t small muted" x="262" y="184">回复 ≤4000 字</text>
+
+  <rect class="step" x="452" y="100" width="180" height="96" rx="10"/>
+  <text class="t label" x="468" y="126">入队 + 落盘</text>
+  <text class="t mono small" x="468" y="148">events.jsonl</text>
+  <text class="t mono small" x="468" y="166">state.json</text>
+  <text class="t small muted" x="468" y="184">重启后继续</text>
+
+  <rect class="step-active" x="658" y="100" width="180" height="96" rx="10"/>
+  <text class="t label" x="674" y="126">触发派发</text>
+  <text class="t small muted" x="674" y="148">≥ 6 轮</text>
+  <text class="t small muted" x="674" y="166">或 空闲 ≥ 90s</text>
+  <text class="t small muted" x="674" y="184">手动：立即归档</text>
+
+  <rect class="step-active" x="864" y="100" width="276" height="96" rx="10"/>
+  <text class="t label" x="880" y="126">管家合并（独立子会话）</text>
+  <text class="t small muted" x="880" y="148">读文档现状 + 这批证据</text>
+  <text class="t small muted" x="880" y="166">去重、标注来源、冲突标“已被替代”</text>
+  <text class="t small muted" x="880" y="184">推测只进 review.md</text>
+
+  <!-- 连线 -->
+  <path class="flow" d="M220 148 H 242"/>
+  <path class="flow" d="M426 148 H 448"/>
+  <path class="flow" d="M632 148 H 654"/>
+  <path class="flow-accent" d="M838 148 H 860"/>
+
+  <!-- 结果 -->
+  <rect class="note" x="658" y="240" width="482" height="72" rx="8"/>
+  <text class="t small" x="674" y="266">成功：清队列 · 推进游标 · 记录 lastRunAt 与结果摘要</text>
+  <text class="t small" x="674" y="290">失败：队列保留重试，同一批最多 3 次后丢弃；不影响任何会话</text>
+  <path class="flow" d="M1000 196 V 236"/>
+  <text class="t small muted" x="1010" y="222">结果</text>
+
+  <rect class="note" x="40" y="240" width="580" height="72" rx="8"/>
+  <text class="t small" x="56" y="266">写入目标：项目目录下 .dsh-task/ 的 6 个 markdown</text>
+  <text class="t small muted" x="56" y="290">spec · decisions · impact · progress · review · overview</text>
+
+  <text class="t small muted" x="40" y="360">单批证据上限 12 条；管家会话不出现在侧栏，从任务详情的「打开管家会话」进入。</text>
+  <text class="t small muted" x="40" y="384">业务会话全程不感知：没有提示词注入、没有工具注册、没有额外输出要求。</text>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="600" viewBox="0 0 1180 600" role="img"
+     aria-label="dsh-task 架构：业务会话产生事件，Host 采集并派发管家，管家写入任务文档，面板读取 Host 状态">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7a8896"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f6f6a"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #d7e0e8; stroke-width: 1.5; }
+      .box-accent { fill: #ffffff; stroke: #2f6f6a; stroke-width: 1.8; }
+      .zone { fill: #f4f7f9; stroke: #d7e0e8; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .t { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #17212c; }
+      .muted { fill: #5d6b7a; }
+      .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; fill: #35505f; }
+      .title { font-size: 15px; font-weight: 600; }
+      .label { font-size: 12.5px; }
+      .small { font-size: 11.5px; }
+      .flow { fill: none; stroke: #7a8896; stroke-width: 1.6; marker-end: url(#arrow); }
+      .flow-accent { fill: none; stroke: #2f6f6a; stroke-width: 1.8; marker-end: url(#arrowAccent); }
+      .tag { fill: #eef4f3; stroke: #cfe0dd; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1180" height="600" fill="#fbfcfd"/>
+  <text class="t title" x="40" y="44">dsh-task：一个任务横跨多个会话</text>
+  <text class="t label muted" x="40" y="68">业务会话只产生事件；Host 采集并派发；管家合并进仓库里的文档；面板只读 Host 状态。</text>
+
+  <!-- 业务会话 -->
+  <rect class="zone" x="30" y="96" width="250" height="210" rx="10"/>
+  <text class="t small muted" x="46" y="120">业务会话（零注入）</text>
+  <rect class="box" x="46" y="134" width="218" height="62" rx="8"/>
+  <text class="t label" x="60" y="158">会话 A · 调研</text>
+  <text class="t small muted" x="60" y="178">无提示词 · 无工具 · 无要求</text>
+  <rect class="box" x="46" y="208" width="218" height="62" rx="8"/>
+  <text class="t label" x="60" y="232">会话 B · 实现</text>
+  <text class="t small muted" x="60" y="252">正常对话即可</text>
+
+  <!-- Host -->
+  <rect class="box-accent" x="360" y="96" width="310" height="380" rx="12"/>
+  <text class="t title" x="378" y="124">Host 插件</text>
+  <text class="t small muted" x="378" y="143">index.js</text>
+
+  <rect class="box" x="378" y="158" width="274" height="66" rx="8"/>
+  <text class="t label" x="392" y="182">事件采集</text>
+  <text class="t small muted" x="392" y="202">只处理已绑定会话，未绑定为 0 成本</text>
+
+  <rect class="box" x="378" y="238" width="274" height="66" rx="8"/>
+  <text class="t label" x="392" y="262">证据队列</text>
+  <text class="t small muted" x="392" y="282">user / tools / final / status</text>
+
+  <rect class="box" x="378" y="318" width="274" height="66" rx="8"/>
+  <text class="t label" x="392" y="342">派发器</text>
+  <text class="t small muted" x="392" y="362">≥6 轮 或 空闲 90s · 单批 ≤12</text>
+
+  <rect class="tag" x="378" y="402" width="274" height="52" rx="8"/>
+  <text class="t small" x="392" y="424">state.json</text>
+  <text class="t small muted" x="392" y="443">任务 · 绑定 · 队列 · 游标（不入仓库）</text>
+
+  <!-- 管家 -->
+  <rect class="box-accent" x="800" y="96" width="330" height="170" rx="12"/>
+  <text class="t title" x="818" y="124">管家会话</text>
+  <text class="t small muted" x="818" y="143">spawn 子会话 · 空上下文 · 独立 cwd</text>
+  <text class="t small" x="818" y="172">读：任务标题 + 文档现状 + 一批证据</text>
+  <text class="t small" x="818" y="194">写：只改 .dsh-task/*.md</text>
+  <text class="t small muted" x="818" y="220">结论去重 · 推测进待确认 · 不编造</text>
+  <text class="t small muted" x="818" y="242">失败不影响任何会话，队列保留重试</text>
+
+  <!-- 文档 -->
+  <rect class="box" x="800" y="296" width="330" height="180" rx="12"/>
+  <text class="t title" x="818" y="324">项目目录 / .dsh-task/</text>
+  <text class="t mono small" x="818" y="350">spec.md      decisions.md  impact.md</text>
+  <text class="t mono small" x="818" y="372">progress.md  review.md    overview.md</text>
+  <text class="t mono small" x="818" y="394">events.jsonl   AGENTS.md</text>
+  <text class="t small muted" x="818" y="424">可 git diff · 可人工修改 · 随项目提交</text>
+  <text class="t small muted" x="818" y="446">插件不建私有知识库</text>
+
+  <!-- Client -->
+  <rect class="box" x="30" y="366" width="250" height="110" rx="10"/>
+  <text class="t title" x="46" y="394">Client 面板</text>
+  <text class="t small muted" x="46" y="416">侧栏一行 + 主区域面板</text>
+  <text class="t small muted" x="46" y="438">5s 轮询 · 打开会话 · 打开管家会话</text>
+  <text class="t small muted" x="46" y="458">文档只读预览</text>
+
+  <!-- 连线 -->
+  <path class="flow" d="M264 165 H 376"/>
+  <text class="t small muted" x="270" y="156">session/event</text>
+  <text class="t small muted" x="270" y="184">turn/end</text>
+
+  <path class="flow-accent" d="M652 350 H 796"/>
+  <text class="t small" x="664" y="340" fill="#2f6f6a">startActivation</text>
+
+  <path class="flow-accent" d="M965 266 V 292"/>
+  <text class="t small" x="975" y="284" fill="#2f6f6a">写入</text>
+
+  <path class="flow" d="M280 421 H 356"/>
+  <text class="t small muted" x="286" y="412">HTTP 同源</text>
+
+  <text class="t small muted" x="40" y="560">证据来自事件流，不从对话里回读历史；管家是另一个会话，业务对话从头到尾不知道它存在。</text>
+</svg>
