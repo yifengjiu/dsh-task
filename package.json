@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-task",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Task board for DeepSeek Harness: one task spans several sessions and owns a long-lived document set maintained by a separate steward session.",
